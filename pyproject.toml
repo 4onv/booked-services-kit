@@ -1,0 +1,76 @@
+[project]
+name = "booked-services-kit"
+version = "0.2.0"
+description = "Check a booking API or MCP server against the lifecycle of a booked service"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Sascha Witaseck" }]
+requires-python = ">=3.11"
+keywords = [
+  "booking",
+  "booked-services",
+  "mcp",
+  "model-context-protocol",
+  "conformance",
+  "test-vectors",
+  "ucp",
+  "acp",
+  "local-services",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = [
+  "mcp>=2.3.0,<3",
+  "holidays>=0.110",
+  "jsonschema>=4.23",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.17", "pre-commit>=4"]
+
+[project.scripts]
+bsk = "booked_services.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/saschawitaseck/booked-services-kit"
+Repository = "https://github.com/saschawitaseck/booked-services-kit"
+Issues = "https://github.com/saschawitaseck/booked-services-kit/issues"
+"Booking record" = "https://github.com/saschawitaseck/booked-services-kit/blob/main/docs/booking-record.md"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["booked_services", "reference_server"]
+
+[tool.setuptools.package-data]
+reference_server = ["catalog.json"]
+booked_services = [
+  "vectors/*.json",
+  "vendor/NOTICE.md",
+  "vendor/acp-2026-04-17/*",
+  "vendor/ucp-72d6977/*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["evidence"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

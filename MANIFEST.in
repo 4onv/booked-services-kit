@@ -1,0 +1,4 @@
+include tests/__init__.py tests/conftest.py
+include vectors/*.json
+recursive-include vendor *
+include docs/booking-record.md
