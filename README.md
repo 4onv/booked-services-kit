@@ -11,7 +11,10 @@ Install from [PyPI](https://pypi.org/project/booked-services-kit/). Needs Python
 ```sh
 pip install booked-services-kit        # or: uvx --from booked-services-kit bsk vectors
 bsk vectors
+bsk mcp --stdio "python -m reference_server.server --now 2026-12-18T10:00:00+01:00"
 ```
+
+The commands above need no clone. `bsk vectors` runs the 29 offline vectors. The second command starts the reference server that ships in the package and checks the three sample businesses. On a clean install on 29 Dec 2026, the vectors passed 29 of 29 and the reference server passed 32 of 32.
 
 ![Quick start, then one caught failure](https://raw.githubusercontent.com/saschawitaseck/booked-services-kit/main/docs/demo.gif)
 
