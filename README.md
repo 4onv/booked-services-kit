@@ -4,6 +4,15 @@ A booked service (a kitchen fitter, a moving crew, a venue) has one date that de
 
 This kit is a runnable check for that lifecycle. Point it at an MCP server or HTTP booking API that returns the booking record in [docs/booking-record.md](https://github.com/saschawitaseck/booked-services-kit/blob/main/docs/booking-record.md), or add a thin adapter, and it reports pass or fail for each rule below. It ships with a reference MCP server (three sample businesses in Austria, Ohio and Lisbon), language-neutral JSON test vectors, and an offline check against the published ACP and UCP schemas.
 
+## Install
+
+Install from [PyPI](https://pypi.org/project/booked-services-kit/). Needs Python 3.11 or later.
+
+```sh
+pip install booked-services-kit        # or: uvx --from booked-services-kit bsk vectors
+bsk vectors
+```
+
 ![Quick start, then one caught failure](https://raw.githubusercontent.com/saschawitaseck/booked-services-kit/main/docs/demo.gif)
 
 ## The one rule
@@ -26,13 +35,6 @@ python -m venv .venv && . .venv/bin/activate && pip install -e .     # Python 3.
 bsk vectors                                                       # 29 offline vectors
 bsk mcp --stdio "python -m reference_server.server --now 2026-12-18T10:00:00+01:00"
 bsk schemas                                                       # ACP and UCP, offline
-```
-
-Once it is on PyPI, the same commands work without a clone:
-
-```
-pip install booked-services-kit        # or: uvx --from booked-services-kit bsk vectors
-bsk vectors
 ```
 
 The wheel carries the JSON vectors, the pinned ACP and UCP schemas and the reference server, so `bsk vectors`, `bsk schemas` and `python -m reference_server.server` work from an installed copy.
