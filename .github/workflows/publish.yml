@@ -1,0 +1,73 @@
+name: publish
+
+# Runs only when started by hand from the main branch.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact package version to publish to PyPI (must match pyproject.toml)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Check the requested version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import os, sys, tomllib
+          with open("pyproject.toml", "rb") as f:
+              actual = tomllib.load(f)["project"]["version"]
+          requested = os.environ["REQUESTED_VERSION"]
+          if requested != actual:
+              sys.exit(f"Requested version {requested} does not match package version {actual}")
+          PY
+      - run: pip install -e ".[dev]" build twine
+      - run: ruff check .
+      - run: pytest -q
+      - run: bsk vectors
+      - run: bsk mcp --stdio "python -m reference_server.server --now 2026-12-18T10:00:00+01:00"
+      - run: python -m build --outdir dist
+      - run: twine check --strict dist/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: package
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/booked-services-kit
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: package
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@ec4db0b4ddc65acdf4bff5fa45ac92d78b56bdf0 # v1.9.0
