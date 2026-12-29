@@ -2,9 +2,9 @@
 
 A booked service (a kitchen fitter, a moving crew, a venue) has one date that decides everything after checkout: the earliest moment the sale can be final. Call it **F**. The deposit, the legal withdrawal period, a rescheduled visit and a no-show all move it. No protocol I checked carries F: not UCP, ACP or AP2, and not Wix's USP, which does model holds, deposits, reschedules and no-shows (pinned commits, read 8 Dec 2026; [table below](#what-each-protocol-covers-today)).
 
-This kit is a runnable check for that lifecycle. Point it at an MCP server or HTTP booking API that returns the booking record in [docs/booking-record.md](docs/booking-record.md), or add a thin adapter, and it reports pass or fail for each rule below. It ships with a reference MCP server (three sample businesses in Austria, Ohio and Lisbon), language-neutral JSON test vectors, and an offline check against the published ACP and UCP schemas.
+This kit is a runnable check for that lifecycle. Point it at an MCP server or HTTP booking API that returns the booking record in [docs/booking-record.md](https://github.com/saschawitaseck/booked-services-kit/blob/main/docs/booking-record.md), or add a thin adapter, and it reports pass or fail for each rule below. It ships with a reference MCP server (three sample businesses in Austria, Ohio and Lisbon), language-neutral JSON test vectors, and an offline check against the published ACP and UCP schemas.
 
-![Quick start, then one caught failure](docs/demo.gif)
+![Quick start, then one caught failure](https://raw.githubusercontent.com/saschawitaseck/booked-services-kit/main/docs/demo.gif)
 
 ## The one rule
 
@@ -48,7 +48,7 @@ bsk http https://example.com/booking-api       # plain JSON: POST <base>/<operat
 bsk mcp --url ... --map names.json             # if your tools have other names
 ```
 
-The runner calls five operations: `get_availability`, `get_terms` (read), and `place_hold`, `convert_hold`, `reschedule` (write). It holds a slot, tries to hold it twice, converts, and reschedules once per offer, then checks what comes back. It expects the booking record described in [docs/booking-record.md](docs/booking-record.md); a server with another shape needs a thin adapter. Run it only against a test or sandbox system: it places holds and creates bookings.
+The runner calls five operations: `get_availability`, `get_terms` (read), and `place_hold`, `convert_hold`, `reschedule` (write). It holds a slot, tries to hold it twice, converts, and reschedules once per offer, then checks what comes back. It expects the booking record described in [docs/booking-record.md](https://github.com/saschawitaseck/booked-services-kit/blob/main/docs/booking-record.md); a server with another shape needs a thin adapter. Run it only against a test or sandbox system: it places holds and creates bookings.
 
 ## The rules it checks
 
