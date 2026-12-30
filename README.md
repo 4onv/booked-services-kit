@@ -143,4 +143,4 @@ v0.2.0, a draft. It checks the rules listed above and no more; the limits are be
 
 `pip install -e ".[dev]" && pre-commit run --all-files && pytest -q`. New vectors are the most useful contribution: a case from your trade or your country that the rules get wrong.
 
-Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com) for local business owners, starting with wedding venues. Licensed under Apache-2.0 (see `LICENSE` and `NOTICE`); the vendored schemas keep their own Apache-2.0 licenses, see `vendor/NOTICE.md`.
+Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com), the all-in-one platform local businesses run on, starting with wedding venues. Licensed under Apache-2.0 (see `LICENSE` and `NOTICE`); the vendored schemas keep their own Apache-2.0 licenses, see `vendor/NOTICE.md`.
