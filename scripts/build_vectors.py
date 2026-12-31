@@ -399,6 +399,15 @@ kitchen_first_move = kitchen(
     timing__starts_at="2027-01-25T08:00:00+01:00", final_not_before="2027-01-27T12:00:00+01:00"
 )
 
+
+def kitchen_second_move(day, final_not_before):
+    moved = _set(
+        kitchen_first_move, {"timing__starts_at": day + "T08:00:00+01:00", "final_not_before": final_not_before}
+    )
+    moved["payment"]["schedules"][1]["due_at"] = day + "T12:00:00+01:00"
+    return moved
+
+
 restatement = {
     "kind": "restatement",
     "cases": [
@@ -455,14 +464,28 @@ restatement = {
             },
         },
         {
+            "name": "kitchen_second_move_restated",
+            "before": kitchen_first_move,
+            "after": kitchen_second_move("2027-02-08", "2027-02-10T12:00:00+01:00"),
+            "made_at": "2027-01-05T09:00:00+01:00",
+            "expect": {
+                "F": "2027-02-10T12:00:00+01:00",
+                "rules": {"S1 reschedule": ok, "F1 final_not_before": ok},
+            },
+        },
+        {
+            "name": "kitchen_second_move_keeps_first_move_f",
+            "before": kitchen_first_move,
+            "after": kitchen_second_move("2027-02-08", kitchen_first_move["final_not_before"]),
+            "made_at": "2027-01-05T09:00:00+01:00",
+            "expect": {"rules": {"S1 reschedule": bad, "F1 final_not_before": bad}},
+        },
+        {
             # The same fitting comes forward a week. Keeping 27 Jan would pass
             # the F1 floor of 20 Jan but fail S1 because F was not restated.
             "name": "kitchen_second_move_one_week_earlier",
             "before": kitchen_first_move,
-            "after": _set(
-                kitchen_first_move,
-                {"timing__starts_at": "2027-01-18T08:00:00+01:00", "final_not_before": "2027-01-20T12:00:00+01:00"},
-            ),
+            "after": kitchen_second_move("2027-01-18", "2027-01-20T12:00:00+01:00"),
             "made_at": "2027-01-08T09:00:00+01:00",
             "expect": {
                 "F": "2027-01-20T12:00:00+01:00",

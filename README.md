@@ -80,6 +80,7 @@ Each of these is a vector in `vectors/` and fails if the rule is implemented the
 - **The slipped closing.** Same Ohio job, paid by card online with a 30-day extended authorization from 11 Feb 15:00, which lasts until Sat 13 Mar. Install Tue 23 Feb gives F = Thu 25 Feb 12:00. Then the customer's home closing slips and the install moves to Tue 16 Mar, so F becomes Thu 18 Mar 12:00, after the authorization lapses. The same booking passes at conversion and, with no renewal or fallback in its terms, is rejected after the reschedule. With a renewal clause it passes only if the move is announced before 13 Mar; after that renewal is no longer possible and only an agreed-fee fallback saves it.
 - **Instants, not clock times.** An expiry stated as 15:00 -05:00 and an F stated as 20:00 UTC are the same moment. Compared as text, the expiry looks five hours short of F and a valid hold is rejected.
 - **Daylight saving.** An Austin venue evening on Fri 12 Mar 2027 closes at 23:00 -06:00; clocks go forward on Sun 14 Mar, so the two-day contest window is 47 hours and F is Sun 14 Mar 23:00 -05:00. A Melbourne evening on Fri 2 Apr 2027, across clocks going back on Sun 4 Apr, gives 49 hours. Counting 48 hours is an hour off in both, in opposite directions. A third vector has the Austin record without `timing.tz`, where each day is 24 hours.
+- **A second reschedule.** The kitchen job in `kitchen_moved_two_weeks` moves from Mon 11 Jan 2027 to Mon 25 Jan, and F is restated to Wed 27 Jan 12:00. Two new vectors start from that moved booking and move it again, to Mon 8 Feb. If F is restated again, to Wed 10 Feb 12:00, the second move passes S1 and F1. If the second move keeps the F from the first move, S1 and F1 fail. These two vectors are newer than the counts below.
 
 ## Results
 
@@ -143,4 +144,4 @@ v0.2.0, a draft. It checks the rules listed above and no more; the limits are be
 
 `pip install -e ".[dev]" && pre-commit run --all-files && pytest -q`. New vectors are the most useful contribution: a case from your trade or your country that the rules get wrong.
 
-Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com) for local business owners, starting with wedding venues. Licensed under Apache-2.0 (see `LICENSE` and `NOTICE`); the vendored schemas keep their own Apache-2.0 licenses, see `vendor/NOTICE.md`.
+Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com), the all-in-one platform local businesses run on. Licensed under Apache-2.0 (see `LICENSE` and `NOTICE`); the vendored schemas keep their own Apache-2.0 licenses, see `vendor/NOTICE.md`.
